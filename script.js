@@ -92,7 +92,7 @@ const ioNav = new IntersectionObserver(entries => {
             if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
         }
     });
-}, { threshold: 0.4 });
+}, { threshold: 0.35 });
 
 sections.forEach(s => ioNav.observe(s));
 
@@ -111,12 +111,11 @@ if (!prefersReducedMotion) {
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    /* Trigger surface bar animations via surf-card.visible */
     const surfObs = new IntersectionObserver(entries => {
         entries.forEach(e => {
             if (e.isIntersecting) { e.target.classList.add('visible'); surfObs.unobserve(e.target); }
         });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
     document.querySelectorAll('.surf-card').forEach(c => surfObs.observe(c));
 } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
@@ -124,7 +123,41 @@ if (!prefersReducedMotion) {
 }
 
 /* ============================================================
-   HERO CANVAS — Particle Network
+   PARALLAX — hero bg + section dividers
+============================================================ */
+if (!prefersReducedMotion) {
+    const heroBg       = document.getElementById('heroBg');
+    const parallaxBgs  = document.querySelectorAll('[data-parallax] .pd-bg, .cta-bg');
+
+    let rafP = null;
+    function updateParallax() {
+        const sy = window.scrollY;
+
+        // Hero
+        if (heroBg) {
+            heroBg.style.transform = `translate3d(0, ${sy * 0.35}px, 0)`;
+        }
+
+        // Dividers
+        parallaxBgs.forEach(bg => {
+            const el    = bg.closest('[data-parallax]') || bg.closest('.parallax-divider--cta');
+            if (!el) return;
+            const rect  = el.getBoundingClientRect();
+            const mid   = rect.top + rect.height / 2 - window.innerHeight / 2;
+            bg.style.transform = `translate3d(0, ${mid * 0.22}px, 0)`;
+        });
+
+        rafP = null;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!rafP) rafP = requestAnimationFrame(updateParallax);
+    }, { passive: true });
+    updateParallax();
+}
+
+/* ============================================================
+   HERO CANVAS — Gold Particle Network
 ============================================================ */
 (function initCanvas() {
     if (prefersReducedMotion) return;
@@ -132,9 +165,9 @@ if (!prefersReducedMotion) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let W, H, rafId;
-    const PARTICLE_COUNT = 65;
-    const MAX_DIST = 130;
-    const ACCENT = [79, 114, 255];
+    const COUNT   = 55;
+    const MAXDIST = 140;
+    const GOLD    = [201, 168, 76];
 
     function resize() {
         W = canvas.width  = canvas.offsetWidth;
@@ -143,44 +176,42 @@ if (!prefersReducedMotion) {
     resize();
     new ResizeObserver(resize).observe(canvas);
 
-    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-        x:  Math.random() * 1,
-        y:  Math.random() * 1,
-        vx: (Math.random() - 0.5) * 0.0004,
-        vy: (Math.random() - 0.5) * 0.0004,
-        r:  1.5 + Math.random() * 1.5,
-        a:  0.4 + Math.random() * 0.5,
+    const pts = Array.from({ length: COUNT }, () => ({
+        x:  Math.random(),
+        y:  Math.random(),
+        vx: (Math.random() - 0.5) * 0.00035,
+        vy: (Math.random() - 0.5) * 0.00035,
+        r:  1.2 + Math.random() * 1.4,
+        a:  0.3 + Math.random() * 0.45,
     }));
 
     function draw() {
         ctx.clearRect(0, 0, W, H);
-        const pts = particles.map(p => {
+        const mapped = pts.map(p => {
             p.x = (p.x + p.vx + 1) % 1;
             p.y = (p.y + p.vy + 1) % 1;
             return { x: p.x * W, y: p.y * H, r: p.r, a: p.a };
         });
 
-        for (let i = 0; i < pts.length; i++) {
-            for (let j = i + 1; j < pts.length; j++) {
-                const dx = pts[i].x - pts[j].x;
-                const dy = pts[i].y - pts[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < MAX_DIST) {
-                    const alpha = (1 - dist / MAX_DIST) * 0.18;
+        for (let i = 0; i < mapped.length; i++) {
+            for (let j = i + 1; j < mapped.length; j++) {
+                const dx = mapped[i].x - mapped[j].x;
+                const dy = mapped[i].y - mapped[j].y;
+                const d  = Math.sqrt(dx * dx + dy * dy);
+                if (d < MAXDIST) {
                     ctx.beginPath();
-                    ctx.moveTo(pts[i].x, pts[i].y);
-                    ctx.lineTo(pts[j].x, pts[j].y);
-                    ctx.strokeStyle = `rgba(${ACCENT.join(',')},${alpha})`;
+                    ctx.moveTo(mapped[i].x, mapped[i].y);
+                    ctx.lineTo(mapped[j].x, mapped[j].y);
+                    ctx.strokeStyle = `rgba(${GOLD},${(1 - d / MAXDIST) * 0.15})`;
                     ctx.lineWidth = 1;
                     ctx.stroke();
                 }
             }
         }
-
-        pts.forEach(p => {
+        mapped.forEach(p => {
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${ACCENT.join(',')},${p.a})`;
+            ctx.fillStyle = `rgba(${GOLD},${p.a})`;
             ctx.fill();
         });
 
@@ -236,7 +267,7 @@ if (!prefersReducedMotion) {
 })();
 
 /* ============================================================
-   HERO WATERMARK PARALLAX
+   HERO WATERMARK SCROLL
 ============================================================ */
 const watermark = document.querySelector('.hero-watermark');
 if (watermark && !prefersReducedMotion) {
@@ -245,7 +276,7 @@ if (watermark && !prefersReducedMotion) {
     window.addEventListener('scroll', () => {
         if (!wmTicking) {
             requestAnimationFrame(() => {
-                watermark.style.transform = `translate3d(0,${window.scrollY * 0.22}px,0)`;
+                watermark.style.transform = `translateY(calc(-50% + ${window.scrollY * 0.18}px))`;
                 wmTicking = false;
             });
             wmTicking = true;
@@ -259,14 +290,12 @@ if (watermark && !prefersReducedMotion) {
 if (!prefersReducedMotion && isFinePointer) {
     const heroMain = document.getElementById('accueil');
     const heroContentEl = heroMain?.querySelector('.hero-content');
-    const heroGlowEl    = heroMain?.querySelector('.hero-glow');
     if (heroMain && heroContentEl) {
         let mpX = 0, mpY = 0, tX = 0, tY = 0, mpRaf = null;
         function mpTick() {
             mpX += (tX - mpX) * 0.06;
             mpY += (tY - mpY) * 0.06;
-            heroContentEl.style.transform = `translate3d(${mpX * 12}px,${mpY * 8}px,0)`;
-            if (heroGlowEl) heroGlowEl.style.transform = `translate(calc(-50% + ${mpX * -20}px),calc(-50% + ${mpY * -16}px))`;
+            heroContentEl.style.transform = `translate3d(${mpX * 10}px,${mpY * 7}px,0)`;
             if (Math.abs(tX - mpX) > 0.05 || Math.abs(tY - mpY) > 0.05) mpRaf = requestAnimationFrame(mpTick);
             else mpRaf = null;
         }
@@ -404,12 +433,12 @@ if (!prefersReducedMotion) {
             setTimeout(() => requestAnimationFrame(step), 500);
             baObs.unobserve(slider);
         });
-    }, { threshold: 0.45 });
+    }, { threshold: 0.4 });
     document.querySelectorAll('.ba-slider').forEach(s => baObs.observe(s));
 }
 
 /* ============================================================
-   MODALS — focus trap
+   MODALS
 ============================================================ */
 let lastFocused = null;
 
@@ -582,14 +611,14 @@ if (bookingForm) {
         const mail = document.getElementById('mail');
         const veh  = document.getElementById('veh');
 
-        if (!nom.value.trim())      { setFieldError('nom', 'Le nom est requis.'); valid = false; }
-        else                         setFieldError('nom', '');
+        if (!nom.value.trim())       { setFieldError('nom',  'Le nom est requis.'); valid = false; }
+        else                          setFieldError('nom',  '');
         if (!validatePhone(tel.value)) { setFieldError('tel', 'Numéro invalide (ex : 06 12 34 56 78).'); valid = false; }
         else                           setFieldError('tel', '');
         if (!validateEmail(mail.value)) { setFieldError('mail', 'Email invalide.'); valid = false; }
         else                            setFieldError('mail', '');
-        if (!veh.value.trim())      { setFieldError('veh', 'Le véhicule est requis.'); valid = false; }
-        else                         setFieldError('veh', '');
+        if (!veh.value.trim())       { setFieldError('veh',  'Le véhicule est requis.'); valid = false; }
+        else                          setFieldError('veh',  '');
 
         if (!valid) { const firstErr = bookingForm.querySelector('.field-error'); if (firstErr) firstErr.focus(); return; }
 
@@ -611,15 +640,15 @@ if (bookingForm) {
 }
 
 /* ============================================================
-   CONFETTI
+   CONFETTI — gold
 ============================================================ */
 const stepConfirmEl = document.getElementById('stepConfirm');
 if (stepConfirmEl) {
     new MutationObserver(() => {
         if (stepConfirmEl.classList.contains('active') && typeof confetti === 'function') {
             confetti({
-                particleCount: 110, spread: 75,
-                colors: ['#4F72FF', '#7B97FF', '#2845CC', '#EEF0FF'],
+                particleCount: 100, spread: 70,
+                colors: ['#C9A84C', '#E4C76B', '#8B6914', '#F5F0E8', '#D4AF37'],
                 origin: { y: 0.55 }, scalar: 1.1,
             });
         }
@@ -650,7 +679,7 @@ if (!prefersReducedMotion && isFinePointer) {
             const r = btn.getBoundingClientRect();
             const x = e.clientX - r.left - r.width  / 2;
             const y = e.clientY - r.top  - r.height / 2;
-            btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+            btn.style.transform = `translate(${x * 0.26}px, ${y * 0.26}px)`;
         });
         btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
@@ -672,7 +701,7 @@ document.querySelectorAll('.btn-primary, .btn-reserve').forEach(btn => {
 });
 
 /* ============================================================
-   CARD 3D TILT (desktop)
+   CARD 3D TILT
 ============================================================ */
 if (!prefersReducedMotion && isFinePointer) {
     document.querySelectorAll('.fc, .why-card, .eng-card, .surf-card').forEach(card => {
@@ -704,21 +733,6 @@ if (!prefersReducedMotion && isFinePointer) {
 }
 
 /* ============================================================
-   SPOTLIGHT GLOW — follows mouse on cards
-============================================================ */
-if (isFinePointer) {
-    document.querySelectorAll('.fc, .why-card, .eng-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const rect = card.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width)  * 100;
-            const y = ((e.clientY - rect.top)  / rect.height) * 100;
-            card.style.setProperty('--glow-x', x + '%');
-            card.style.setProperty('--glow-y', y + '%');
-        });
-    });
-}
-
-/* ============================================================
    PROCESS ICON ANIMATION
 ============================================================ */
 {
@@ -729,7 +743,7 @@ if (isFinePointer) {
                 psObs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.35 });
     document.querySelectorAll('.ps-item, .ps-conn').forEach(el => psObs.observe(el));
 }
 
@@ -776,3 +790,29 @@ document.querySelectorAll('.faq-q').forEach(btn => {
         }
     });
 });
+
+/* ============================================================
+   PARALLAX DIVIDERS — fade in content on scroll
+============================================================ */
+if (!prefersReducedMotion) {
+    const pdObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            e.target.style.opacity = e.isIntersecting ? '1' : '0';
+            e.target.style.transform = e.isIntersecting ? 'translateY(0)' : 'translateY(20px)';
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.pd-content').forEach(el => {
+        el.style.transition = 'opacity .8s ease, transform .8s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        pdObs.observe(el);
+    });
+
+    const ctaTextObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); ctaTextObs.unobserve(e.target); }
+        });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.cta-text').forEach(el => ctaTextObs.observe(el));
+}

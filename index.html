@@ -7,7 +7,7 @@
     <meta name="description" content="ProClean Auto, spécialiste du nettoyage intérieur automobile haut de gamme. Service à domicile, satisfaction garantie. Région parisienne.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="fontawesome-free-6.6.0-web/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -27,7 +27,7 @@
     <div class="sticky-cta-inner">
         <span class="badge-dot"></span>
         <span class="sticky-cta-text">Disponible maintenant</span>
-        <a href="#contact" class="sticky-cta-btn magnetic">Réserver <i class="fas fa-calendar-check"></i></a>
+        <a href="#contact" class="sticky-cta-btn">Réserver <i class="fas fa-calendar-check"></i></a>
     </div>
 </div>
 
@@ -50,11 +50,11 @@
     </nav>
 </header>
 
+<!-- HERO -->
 <section id="accueil" class="hero">
+    <div class="hero-parallax-bg" id="heroBg" style="background-image:url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="hero-overlay"></div>
     <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-grid-lines" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
 
     <div class="hero-inner">
         <div class="hero-content">
@@ -64,7 +64,7 @@
             </div>
             <h1 class="hero-h1">
                 <span class="line load-in" style="--d:0.2s">Intérieur</span>
-                <span class="line load-in blue-line" style="--d:0.35s">impeccable.</span>
+                <span class="line gold-line load-in" style="--d:0.35s">impeccable.</span>
                 <span class="line load-in" style="--d:0.5s">À domicile.</span>
             </h1>
             <p class="hero-sub load-in" style="--d:0.65s">
@@ -96,20 +96,11 @@
                     </div>
                 </div>
                 <div class="hfc-stats">
-                    <div class="hfc-stat">
-                        <strong><i class="fas fa-house"></i></strong>
-                        <span>À domicile</span>
-                    </div>
+                    <div class="hfc-stat"><strong><i class="fas fa-house"></i></strong><span>À domicile</span></div>
                     <div class="hfc-stat-sep"></div>
-                    <div class="hfc-stat">
-                        <strong>0€</strong>
-                        <span>Déplacement</span>
-                    </div>
+                    <div class="hfc-stat"><strong>0€</strong><span>Déplacement</span></div>
                     <div class="hfc-stat-sep"></div>
-                    <div class="hfc-stat">
-                        <strong>100%</strong>
-                        <span>Garanti</span>
-                    </div>
+                    <div class="hfc-stat"><strong>100%</strong><span>Garanti</span></div>
                 </div>
                 <a href="#contact" class="hfc-cta-btn">Prendre rendez-vous <i class="fas fa-calendar-check"></i></a>
             </div>
@@ -122,6 +113,7 @@
     <a href="#pourquoi" class="hero-scroll" aria-label="Défiler"><span>Défiler</span><div class="scroll-line-anim"></div></a>
 </section>
 
+<!-- STATS BAND -->
 <div class="stats-band">
     <div class="container">
         <div class="stats-inner">
@@ -148,6 +140,7 @@
     </div>
 </div>
 
+<!-- TICKER -->
 <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
         <span>QUALITÉ PREMIUM</span><span class="tick-dot">·</span>
@@ -165,6 +158,7 @@
     </div>
 </div>
 
+<!-- BRANDS -->
 <div class="brands-band" aria-hidden="true">
     <div class="brands-label">Véhicules traités</div>
     <div class="brands-track-wrap">
@@ -183,11 +177,12 @@
     </div>
 </div>
 
+<!-- WHY -->
 <section id="pourquoi" class="section why-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Notre engagement</span>
-            <h2>Pourquoi nous <span class="txt-accent">choisir ?</span></h2>
+            <h2>Pourquoi nous <span class="txt-gold">choisir ?</span></h2>
             <p>Nous ne faisons pas que nettoyer — nous transformons votre expérience de conduire.</p>
         </div>
         <div class="why-grid">
@@ -219,11 +214,22 @@
     </div>
 </section>
 
+<!-- PARALLAX DIVIDER 1 -->
+<div class="parallax-divider" data-parallax>
+    <div class="pd-bg" style="background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="pd-overlay"></div>
+    <div class="pd-content">
+        <span class="pd-label">Chaque détail compte</span>
+        <p class="pd-quote">"L'excellence ne s'improvise pas — elle se prépare, se maîtrise, se livre."</p>
+    </div>
+</div>
+
+<!-- SURFACES -->
 <section id="surfaces" class="section surfaces-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Notre savoir-faire</span>
-            <h2>Chaque matériau <span class="txt-accent">traité avec expertise</span></h2>
+            <h2>Chaque matériau <span class="txt-gold">traité avec expertise</span></h2>
             <p>Nos techniciens maîtrisent l'ensemble des revêtements intérieurs automobiles.</p>
         </div>
         <div class="surfaces-grid">
@@ -285,11 +291,12 @@
     </div>
 </section>
 
+<!-- PROCESS -->
 <section id="processus" class="section process-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Comment ça se passe</span>
-            <h2>Notre <span class="txt-accent">processus</span></h2>
+            <h2>Notre <span class="txt-gold">processus</span></h2>
             <p>De la prise de contact à la remise des clés, chaque étape est maîtrisée.</p>
         </div>
         <div class="process-steps">
@@ -324,11 +331,12 @@
     </div>
 </section>
 
+<!-- FORMULES -->
 <section id="formules" class="section formules-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Tarifs &amp; prestations</span>
-            <h2>Nos <span class="txt-accent">formules</span></h2>
+            <h2>Nos <span class="txt-gold">formules</span></h2>
             <p>Choisissez la prestation adaptée à votre véhicule et vos besoins.</p>
         </div>
         <div class="formules-grid">
@@ -447,7 +455,7 @@
     <div class="modal-box">
         <button class="modal-x" onclick="closeModal('confort')" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
         <div class="modal-head"><div class="mh-icon confort"><i class="fas fa-couch"></i></div><div><span class="mh-tag">Équilibré</span><h2 id="title-confort">Formule Confort</h2></div><div class="mh-price">50€</div></div>
-        <p class="modal-tagline"><i class="fas fa-couch"></i> L'équilibre parfait entre rapidité et qualité pour un intérieur impeccable</p>
+        <p class="modal-tagline"><i class="fas fa-couch"></i> L'équilibre parfait entre rapidité et qualité</p>
         <div class="modal-feats">
             <div class="mf"><div class="mf-ico confort"><i class="fas fa-wind"></i></div><div><h4>Tout Express inclus</h4><p>Aspiration complète, dépoussiérage, vitres intérieures</p></div></div>
             <div class="mf"><div class="mf-ico confort"><i class="fas fa-chair"></i></div><div><h4>Nettoyage des sièges</h4><p>Traitement adapté cuir ou tissu, élimination des taches superficielles</p></div></div>
@@ -493,18 +501,19 @@
     </div>
 </div>
 
+<!-- GALLERY -->
 <section id="galerie" class="section gallery-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Résultats concrets</span>
-            <h2>Avant / <span class="txt-accent">Après</span></h2>
+            <h2>Avant / <span class="txt-gold">Après</span></h2>
             <p>Nos transformations parlent d'elles-mêmes. Glissez le curseur pour voir la différence.</p>
         </div>
         <div class="gallery-grid">
             <div class="ba-card reveal" style="--d:0s">
                 <div class="ba-slider" id="slider1">
-                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
-                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
                     <div class="ba-handle" id="handle1"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
                 </div>
                 <div class="ba-info-bar">
@@ -514,8 +523,8 @@
             </div>
             <div class="ba-card reveal" style="--d:0.15s">
                 <div class="ba-slider" id="slider2">
-                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
-                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
                     <div class="ba-handle" id="handle2"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
                 </div>
                 <div class="ba-info-bar">
@@ -525,8 +534,8 @@
             </div>
             <div class="ba-card reveal" style="--d:0.3s">
                 <div class="ba-slider" id="slider3">
-                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
-                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
                     <div class="ba-handle" id="handle3"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
                 </div>
                 <div class="ba-info-bar">
@@ -539,11 +548,23 @@
     </div>
 </section>
 
+<!-- PARALLAX DIVIDER 2 -->
+<div class="parallax-divider parallax-divider--alt" data-parallax>
+    <div class="pd-bg" style="background-image:url('https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="pd-overlay"></div>
+    <div class="pd-content">
+        <span class="pd-label">Notre promesse</span>
+        <p class="pd-quote">"Payez uniquement quand vous êtes satisfait. Pas d'avance, pas de surprise."</p>
+        <a href="#contact" class="pd-cta">Réserver ma prestation <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<!-- ENGAGEMENTS -->
 <section id="engagements" class="section engagements-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Notre philosophie</span>
-            <h2>Nos <span class="txt-accent">engagements</span></h2>
+            <h2>Nos <span class="txt-gold">engagements</span></h2>
             <p>Ce ne sont pas des promesses. Ce sont les principes sur lesquels chaque prestation est bâtie.</p>
         </div>
         <div class="eng-grid">
@@ -569,6 +590,7 @@
     </div>
 </section>
 
+<!-- TRUST STRIP -->
 <div class="trust-strip">
     <div class="container">
         <div class="trust-grid">
@@ -583,17 +605,19 @@
     </div>
 </div>
 
+<!-- ABOUT -->
 <section id="apropos" class="section about-section">
     <div class="container">
         <div class="about-layout">
             <div class="about-img-wrap reveal">
-                <div class="about-real-photo" style="background-image:url('https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=700&q=80');" role="img" aria-label="Voiture de luxe détaillée par ProClean Auto"></div>
+                <div class="about-real-photo" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80');" role="img" aria-label="ProClean Auto technicien"></div>
                 <div class="about-reveal-bar" aria-hidden="true"></div>
                 <div class="about-img-badge"><i class="fas fa-award"></i> Qualité premium</div>
+                <div class="about-img-accent"></div>
             </div>
             <div class="about-content">
                 <span class="eyebrow reveal">Notre histoire</span>
-                <h2 class="about-h2 reveal" style="--d:0.05s">La passion<br><span class="txt-accent">du détail</span></h2>
+                <h2 class="about-h2 reveal" style="--d:0.05s">La passion<br><span class="txt-gold">du détail</span></h2>
                 <p class="reveal" style="--d:0.15s">Fondée par un passionné d'automobile, ProClean Auto est née d'une conviction simple : votre voiture mérite le même soin qu'une pièce de haute couture.</p>
                 <p class="reveal" style="--d:0.25s">Chaque prestation est réalisée avec des produits professionnels soigneusement sélectionnés et des techniques maîtrisées pour respecter les matériaux les plus nobles — cuir, alcantara, bois, carbone.</p>
                 <div class="about-values reveal" style="--d:0.35s">
@@ -606,12 +630,13 @@
     </div>
 </section>
 
+<!-- FAQ -->
 <section id="faq" class="section faq-section">
     <div class="container">
         <div class="faq-layout">
             <div class="faq-left reveal">
                 <span class="eyebrow">Vos questions</span>
-                <h2 class="faq-title">Tout ce que vous<br><span class="txt-accent">voulez savoir</span></h2>
+                <h2 class="faq-title">Tout ce que vous<br><span class="txt-gold">voulez savoir</span></h2>
                 <p>Vous avez une question ? La réponse est probablement ici. Sinon, appelez-nous directement.</p>
                 <a href="tel:0769387687" class="btn-outline faq-tel"><i class="fas fa-phone"></i> 07 69 38 76 87</a>
             </div>
@@ -627,23 +652,30 @@
     </div>
 </section>
 
-<div class="cta-strip reveal">
+<!-- CTA STRIP -->
+<div class="cta-strip parallax-divider--cta" data-parallax>
+    <div class="pd-bg cta-bg" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="cta-overlay"></div>
     <div class="container cta-strip-inner">
-        <div><h3>Prêt pour un intérieur comme neuf ?</h3><p>Réservez en 2 minutes. Nous vous rappelons sous 24h.</p></div>
-        <a href="#contact" class="btn-cta-strip magnetic">Réserver ma prestation <i class="fas fa-arrow-right"></i></a>
+        <div class="cta-text reveal">
+            <h3>Prêt pour un intérieur comme neuf ?</h3>
+            <p>Réservez en 2 minutes. Nous vous rappelons sous 24h.</p>
+        </div>
+        <a href="#contact" class="btn-cta-strip magnetic reveal" style="--d:0.1s">Réserver ma prestation <i class="fas fa-arrow-right"></i></a>
     </div>
 </div>
 
+<!-- CONTACT -->
 <section id="contact" class="section contact-section">
     <div class="container">
         <div class="section-header reveal">
             <span class="eyebrow">Prise de rendez-vous</span>
-            <h2>Réserver une <span class="txt-accent">prestation</span></h2>
+            <h2>Réserver une <span class="txt-gold">prestation</span></h2>
             <p>Simple et rapide. Nous vous rappelons sous 24h pour confirmer votre créneau.</p>
         </div>
         <div class="contact-layout">
             <div class="contact-info reveal">
-                <h3>Nous contacter<br><span class="txt-accent">directement</span></h3>
+                <h3>Nous contacter<br><span class="txt-gold">directement</span></h3>
                 <div class="ci-items">
                     <div class="ci"><div class="ci-icon"><i class="fas fa-phone"></i></div><div class="ci-body"><strong>Téléphone</strong><a href="tel:0769387687">07 69 38 76 87</a></div></div>
                     <div class="ci"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div class="ci-body"><strong>Email</strong><a href="mailto:ProCleanAuto@gmail.com">ProCleanAuto@gmail.com</a></div></div>
@@ -696,10 +728,11 @@
     </div>
 </section>
 
+<!-- CLOSING -->
 <div class="site-closing">
     <div class="closing-inner">
         <div class="closing-tag reveal"><span class="eyebrow">Prêt à vivre l'expérience ?</span></div>
-        <h2 class="closing-h2 reveal" style="--d:.12s">Votre intérieur<br><span class="txt-accent">mérite le meilleur.</span></h2>
+        <h2 class="closing-h2 reveal" style="--d:.12s">Votre intérieur<br><span class="txt-gold">mérite le meilleur.</span></h2>
         <p class="reveal" style="--d:.22s">Un appel suffit. Nous venons chez vous, nous transformons votre habitacle — vous repartez conquis. Garantie satisfaction ou on revient gratuitement.</p>
         <div class="closing-actions reveal" style="--d:.32s">
             <a href="#contact" class="btn-primary magnetic"><span>Réserver maintenant</span><i class="fas fa-arrow-right"></i></a>
@@ -709,6 +742,7 @@
     <div class="closing-watermark" aria-hidden="true">PRO</div>
 </div>
 
+<!-- FOOTER -->
 <footer>
     <div class="footer-top">
         <div class="footer-brand">
