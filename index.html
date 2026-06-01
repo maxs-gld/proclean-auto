@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProClean Auto — Nettoyage Intérieur Premium</title>
+    <meta name="description" content="ProClean Auto, spécialiste du nettoyage intérieur automobile haut de gamme. Service à domicile, satisfaction garantie. Région parisienne.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-inner">
+        <img src="./images/logo_3.png" alt="ProClean Auto" class="loader-logo">
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <div class="sticky-cta-inner">
+        <span class="badge-dot"></span>
+        <span class="sticky-cta-text">Disponible maintenant</span>
+        <a href="#contact" class="sticky-cta-btn magnetic">Réserver <i class="fas fa-calendar-check"></i></a>
+    </div>
+</div>
+
+<header id="header">
+    <nav class="nav-inner">
+        <a href="#accueil" class="nav-logo">
+            <img src="./images/logo_3.png" alt="ProClean Auto">
+        </a>
+        <ul class="nav-links" id="navLinks" role="list">
+            <li><a href="#accueil" class="nav-link">Accueil</a></li>
+            <li><a href="#pourquoi" class="nav-link">Services</a></li>
+            <li><a href="#formules" class="nav-link">Formules</a></li>
+            <li><a href="#galerie" class="nav-link">Galerie</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-reserve magnetic">Réserver</a>
+        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+</header>
+
+<section id="accueil" class="hero">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+        <div class="hero-content">
+            <div class="hero-badge load-in" style="--d:0.1s">
+                <span class="badge-dot"></span>
+                <span>Service à domicile · Région parisienne</span>
+            </div>
+            <h1 class="hero-h1">
+                <span class="line load-in" style="--d:0.2s">Intérieur</span>
+                <span class="line load-in blue-line" style="--d:0.35s">impeccable.</span>
+                <span class="line load-in" style="--d:0.5s">À domicile.</span>
+            </h1>
+            <p class="hero-sub load-in" style="--d:0.65s">
+                Nous redonnons à votre habitacle l'éclat d'un véhicule neuf,
+                avec des produits professionnels et un soin du détail irréprochable.
+            </p>
+            <div class="hero-cta load-in" style="--d:0.8s">
+                <a href="#formules" class="btn-primary magnetic"><span>Découvrir nos formules</span><i class="fas fa-arrow-right"></i></a>
+                <a href="#contact" class="btn-outline magnetic">Réserver maintenant</a>
+            </div>
+        </div>
+
+        <div class="hero-right load-in" style="--d:0.9s" aria-hidden="true">
+            <div class="hero-float-card">
+                <div class="hfc-eyebrow"><span class="badge-dot"></span> Résultats garantis</div>
+                <div class="hfc-comparison">
+                    <div class="hfc-ba-preview">
+                        <div class="hfc-before-side">
+                            <div class="hfc-side-icon muted"><i class="fas fa-car-side"></i></div>
+                            <span class="hfc-side-tag before">Avant</span>
+                        </div>
+                        <div class="hfc-divider">
+                            <div class="hfc-divider-circle"><i class="fas fa-arrows-left-right"></i></div>
+                        </div>
+                        <div class="hfc-after-side">
+                            <div class="hfc-side-icon bright"><i class="fas fa-sparkles"></i></div>
+                            <span class="hfc-side-tag after">Après</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hfc-stats">
+                    <div class="hfc-stat">
+                        <strong><i class="fas fa-house"></i></strong>
+                        <span>À domicile</span>
+                    </div>
+                    <div class="hfc-stat-sep"></div>
+                    <div class="hfc-stat">
+                        <strong>0€</strong>
+                        <span>Déplacement</span>
+                    </div>
+                    <div class="hfc-stat-sep"></div>
+                    <div class="hfc-stat">
+                        <strong>100%</strong>
+                        <span>Garanti</span>
+                    </div>
+                </div>
+                <a href="#contact" class="hfc-cta-btn">Prendre rendez-vous <i class="fas fa-calendar-check"></i></a>
+            </div>
+            <div class="hero-float-tag hft-top"><i class="fas fa-location-dot"></i> Région parisienne</div>
+            <div class="hero-float-tag hft-bottom"><i class="fas fa-bolt"></i> Dès 25€</div>
+        </div>
+    </div>
+
+    <div class="hero-watermark" aria-hidden="true">CLEAN</div>
+    <a href="#pourquoi" class="hero-scroll" aria-label="Défiler"><span>Défiler</span><div class="scroll-line-anim"></div></a>
+</section>
+
+<div class="stats-band">
+    <div class="container">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-house"></i></div>
+                <div><div class="stat-val stat-val--text">Domicile</div><div class="stat-lbl">Service à domicile</div></div>
+            </div>
+            <div class="stat-sep" aria-hidden="true"></div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-euro-sign"></i></div>
+                <div><div class="stat-val">dès <span class="count" data-target="25" data-int>0</span>€</div><div class="stat-lbl">Aucun frais de déplacement</div></div>
+            </div>
+            <div class="stat-sep" aria-hidden="true"></div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-shield-halved"></i></div>
+                <div><div class="stat-val"><span class="count" data-target="100" data-int>0</span>%</div><div class="stat-lbl">Garantie résultat</div></div>
+            </div>
+            <div class="stat-sep" aria-hidden="true"></div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div><div class="stat-val"><span class="count" data-target="24" data-int>0</span>h</div><div class="stat-lbl">Réponse garantie</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span>QUALITÉ PREMIUM</span><span class="tick-dot">·</span>
+        <span>SERVICE À DOMICILE</span><span class="tick-dot">·</span>
+        <span>SATISFACTION GARANTIE</span><span class="tick-dot">·</span>
+        <span>EXPERTISE AUTOMOBILE</span><span class="tick-dot">·</span>
+        <span>PRODUITS CERTIFIÉS</span><span class="tick-dot">·</span>
+        <span>RÉGION PARISIENNE</span><span class="tick-dot">·</span>
+        <span>QUALITÉ PREMIUM</span><span class="tick-dot">·</span>
+        <span>SERVICE À DOMICILE</span><span class="tick-dot">·</span>
+        <span>SATISFACTION GARANTIE</span><span class="tick-dot">·</span>
+        <span>EXPERTISE AUTOMOBILE</span><span class="tick-dot">·</span>
+        <span>PRODUITS CERTIFIÉS</span><span class="tick-dot">·</span>
+        <span>RÉGION PARISIENNE</span><span class="tick-dot">·</span>
+    </div>
+</div>
+
+<div class="brands-band" aria-hidden="true">
+    <div class="brands-label">Véhicules traités</div>
+    <div class="brands-track-wrap">
+        <div class="brands-track">
+            <span>BMW</span><span class="bd">·</span><span>Mercedes-Benz</span><span class="bd">·</span>
+            <span>Porsche</span><span class="bd">·</span><span>Audi</span><span class="bd">·</span>
+            <span>Tesla</span><span class="bd">·</span><span>Peugeot</span><span class="bd">·</span>
+            <span>Range Rover</span><span class="bd">·</span><span>Volkswagen</span><span class="bd">·</span>
+            <span>Ferrari</span><span class="bd">·</span><span>Maserati</span><span class="bd">·</span>
+            <span>BMW</span><span class="bd">·</span><span>Mercedes-Benz</span><span class="bd">·</span>
+            <span>Porsche</span><span class="bd">·</span><span>Audi</span><span class="bd">·</span>
+            <span>Tesla</span><span class="bd">·</span><span>Peugeot</span><span class="bd">·</span>
+            <span>Range Rover</span><span class="bd">·</span><span>Volkswagen</span><span class="bd">·</span>
+            <span>Ferrari</span><span class="bd">·</span><span>Maserati</span><span class="bd">·</span>
+        </div>
+    </div>
+</div>
+
+<section id="pourquoi" class="section why-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Notre engagement</span>
+            <h2>Pourquoi nous <span class="txt-accent">choisir ?</span></h2>
+            <p>Nous ne faisons pas que nettoyer — nous transformons votre expérience de conduire.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal" style="--d:0s">
+                <div class="wc-num">01</div>
+                <div class="wc-icon"><i class="fas fa-medal"></i></div>
+                <h3>Expertise reconnue</h3>
+                <p>Des techniciens formés et passionnés, maîtrisant les matériaux les plus délicats : cuir, alcantara, bois, carbone.</p>
+            </div>
+            <div class="why-card reveal" style="--d:0.1s">
+                <div class="wc-num">02</div>
+                <div class="wc-icon"><i class="fas fa-flask"></i></div>
+                <h3>Produits professionnels</h3>
+                <p>Nous utilisons exclusivement des produits certifiés, sans danger pour vos revêtements et respectueux de l'environnement.</p>
+            </div>
+            <div class="why-card reveal" style="--d:0.2s">
+                <div class="wc-num">03</div>
+                <div class="wc-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>Satisfaction garantie</h3>
+                <p>Votre satisfaction est notre priorité absolue. Si le résultat ne vous convient pas, nous revenons sans frais supplémentaires.</p>
+            </div>
+            <div class="why-card reveal" style="--d:0.3s">
+                <div class="wc-num">04</div>
+                <div class="wc-icon"><i class="fas fa-house"></i></div>
+                <h3>Service à domicile</h3>
+                <p>Nous nous déplaçons chez vous ou sur votre lieu de travail. Aucun déplacement de votre part n'est nécessaire.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="surfaces" class="section surfaces-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Notre savoir-faire</span>
+            <h2>Chaque matériau <span class="txt-accent">traité avec expertise</span></h2>
+            <p>Nos techniciens maîtrisent l'ensemble des revêtements intérieurs automobiles.</p>
+        </div>
+        <div class="surfaces-grid">
+            <div class="surf-card reveal" style="--d:0s">
+                <div class="surf-icon-wrap"><i class="fas fa-chair"></i></div>
+                <div class="surf-body">
+                    <h3>Cuir &amp; Simili-cuir</h3>
+                    <p>Nettoyage pH-neutre, conditionnement professionnel et protection UV. Préservation de l'élasticité et de l'éclat.</p>
+                    <div class="surf-tags"><span>Pleine fleur</span><span>Nappa</span><span>Simili</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:85%"></div><span>Soin professionnel</span></div>
+            </div>
+            <div class="surf-card reveal" style="--d:0.08s">
+                <div class="surf-icon-wrap"><i class="fas fa-couch"></i></div>
+                <div class="surf-body">
+                    <h3>Tissu &amp; Velours</h3>
+                    <p>Shampooing vapeur haute pression, élimination des taches les plus incrustées, revitalisation des fibres.</p>
+                    <div class="surf-tags"><span>Tissu</span><span>Velours</span><span>Microfibre</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:92%"></div><span>Traitement en profondeur</span></div>
+            </div>
+            <div class="surf-card reveal" style="--d:0.16s">
+                <div class="surf-icon-wrap"><i class="fas fa-feather-alt"></i></div>
+                <div class="surf-body">
+                    <h3>Alcantara</h3>
+                    <p>Brossage directionnel avec produits spécialisés. Respect absolu de la texture et de la couleur d'origine.</p>
+                    <div class="surf-tags"><span>Alcantara</span><span>Suédine</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:100%"></div><span>Expertise haut de gamme</span></div>
+            </div>
+            <div class="surf-card reveal" style="--d:0.24s">
+                <div class="surf-icon-wrap"><i class="fas fa-gauge-high"></i></div>
+                <div class="surf-body">
+                    <h3>Plastiques &amp; Tableau de bord</h3>
+                    <p>Dépoussiérage des anfractuosités, nettoyage profond, revêtement protecteur anti-UV longue durée.</p>
+                    <div class="surf-tags"><span>ABS</span><span>Carbone</span><span>Bois</span><span>Chrome</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:80%"></div><span>Protection durable</span></div>
+            </div>
+            <div class="surf-card reveal" style="--d:0.32s">
+                <div class="surf-icon-wrap"><i class="fas fa-layer-group"></i></div>
+                <div class="surf-body">
+                    <h3>Moquettes &amp; Tapis</h3>
+                    <p>Aspiration haute puissance, injection-extraction avec shampooing professionnel, désodorisation totale.</p>
+                    <div class="surf-tags"><span>Moquette</span><span>Caoutchouc</span><span>Coffre</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:95%"></div><span>Nettoyage intensif</span></div>
+            </div>
+            <div class="surf-card reveal" style="--d:0.4s">
+                <div class="surf-icon-wrap"><i class="fas fa-eye"></i></div>
+                <div class="surf-body">
+                    <h3>Vitres &amp; Glaces</h3>
+                    <p>Nettoyage professionnel sans traces, élimination du calcaire et des résidus — visibilité parfaite garantie.</p>
+                    <div class="surf-tags"><span>Pare-brise</span><span>Latérales</span><span>Lunette</span></div>
+                </div>
+                <div class="surf-intensity"><div class="si-bar" style="--pct:75%"></div><span>Clarté optimale</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="processus" class="section process-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Comment ça se passe</span>
+            <h2>Notre <span class="txt-accent">processus</span></h2>
+            <p>De la prise de contact à la remise des clés, chaque étape est maîtrisée.</p>
+        </div>
+        <div class="process-steps">
+            <div class="ps-item reveal" style="--d:0s">
+                <div class="ps-icon"><i class="fas fa-eye"></i></div>
+                <div class="ps-num">01</div>
+                <h3>Inspection</h3>
+                <p>Évaluation complète de l'état de votre habitacle avant toute intervention.</p>
+            </div>
+            <div class="ps-conn reveal" aria-hidden="true"><div class="ps-conn-line"></div></div>
+            <div class="ps-item reveal" style="--d:0.15s">
+                <div class="ps-icon"><i class="fas fa-spray-can"></i></div>
+                <div class="ps-num">02</div>
+                <h3>Préparation</h3>
+                <p>Application des produits adaptés à chaque matériau selon nos protocoles.</p>
+            </div>
+            <div class="ps-conn reveal" aria-hidden="true"><div class="ps-conn-line"></div></div>
+            <div class="ps-item reveal" style="--d:0.3s">
+                <div class="ps-icon"><i class="fas fa-broom"></i></div>
+                <div class="ps-num">03</div>
+                <h3>Nettoyage</h3>
+                <p>Traitement minutieux de toutes les surfaces — chaque centimètre compte.</p>
+            </div>
+            <div class="ps-conn reveal" aria-hidden="true"><div class="ps-conn-line"></div></div>
+            <div class="ps-item reveal" style="--d:0.45s">
+                <div class="ps-icon"><i class="fas fa-sparkles"></i></div>
+                <div class="ps-num">04</div>
+                <h3>Finition</h3>
+                <p>Contrôle qualité final — votre habitacle est transformé, livré impeccable.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="formules" class="section formules-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Tarifs &amp; prestations</span>
+            <h2>Nos <span class="txt-accent">formules</span></h2>
+            <p>Choisissez la prestation adaptée à votre véhicule et vos besoins.</p>
+        </div>
+        <div class="formules-grid">
+            <div class="fc reveal" style="--d:0s" onclick="openModal('express')" role="button" tabindex="0">
+                <div class="fc-inner">
+                    <div class="fc-top"><span class="fc-num">01</span><div class="fc-icon-wrap"><i class="fas fa-bolt"></i></div></div>
+                    <h3>Express</h3>
+                    <div class="fc-price"><span>25</span><em>€</em></div>
+                    <p>Nettoyage rapide et efficace pour un entretien régulier de votre habitacle.</p>
+                    <ul class="fc-list">
+                        <li><i class="fas fa-check"></i>Aspiration complète</li>
+                        <li><i class="fas fa-check"></i>Dépoussiérage des surfaces</li>
+                        <li><i class="fas fa-check"></i>Vitres intérieures</li>
+                    </ul>
+                    <div class="fc-footer"><span class="fc-time"><i class="fas fa-clock"></i> ~30 min</span><span class="fc-more">Détails <i class="fas fa-arrow-right"></i></span></div>
+                </div>
+            </div>
+            <div class="fc reveal" style="--d:0.1s" onclick="openModal('confort')" role="button" tabindex="0">
+                <div class="fc-inner">
+                    <div class="fc-top"><span class="fc-num">02</span><div class="fc-icon-wrap"><i class="fas fa-couch"></i></div></div>
+                    <h3>Confort</h3>
+                    <div class="fc-price"><span>50</span><em>€</em></div>
+                    <p>L'équilibre parfait entre rapidité et qualité pour un intérieur impeccable.</p>
+                    <ul class="fc-list">
+                        <li><i class="fas fa-check"></i>Tout Express inclus</li>
+                        <li><i class="fas fa-check"></i>Nettoyage des sièges</li>
+                        <li><i class="fas fa-check"></i>Désodorisation</li>
+                    </ul>
+                    <div class="fc-footer"><span class="fc-time"><i class="fas fa-clock"></i> ~1 heure</span><span class="fc-more">Détails <i class="fas fa-arrow-right"></i></span></div>
+                </div>
+            </div>
+            <div class="fc featured reveal" style="--d:0.2s" onclick="openModal('premium')" role="button" tabindex="0">
+                <div class="fc-badge">Le plus populaire</div>
+                <div class="fc-inner">
+                    <div class="fc-top"><span class="fc-num">03</span><div class="fc-icon-wrap"><i class="fas fa-crown"></i></div></div>
+                    <h3>Premium</h3>
+                    <div class="fc-price"><span>75</span><em>€</em></div>
+                    <p>Un traitement d'exception pour ceux qui exigent le meilleur pour leur véhicule.</p>
+                    <ul class="fc-list">
+                        <li><i class="fas fa-check"></i>Tout Confort inclus</li>
+                        <li><i class="fas fa-check"></i>Nettoyage intensif en profondeur</li>
+                        <li><i class="fas fa-check"></i>Protection des surfaces</li>
+                        <li><i class="fas fa-check"></i>Parfum haut de gamme</li>
+                    </ul>
+                    <div class="fc-footer"><span class="fc-time"><i class="fas fa-clock"></i> ~1h30</span><span class="fc-more">Détails <i class="fas fa-arrow-right"></i></span></div>
+                </div>
+            </div>
+            <div class="fc reveal" style="--d:0.3s" onclick="openModal('prestige')" role="button" tabindex="0">
+                <div class="fc-inner">
+                    <div class="fc-top"><span class="fc-num">04</span><div class="fc-icon-wrap"><i class="fas fa-gem"></i></div></div>
+                    <h3>Prestige</h3>
+                    <div class="fc-price"><span>100</span><em>€</em></div>
+                    <p>L'excellence automobile pour les véhicules haut de gamme et les passionnés.</p>
+                    <ul class="fc-list">
+                        <li><i class="fas fa-check"></i>Tout Premium inclus</li>
+                        <li><i class="fas fa-check"></i>Nettoyage sur-mesure</li>
+                        <li><i class="fas fa-check"></i>Produits de luxe exclusifs</li>
+                        <li><i class="fas fa-check"></i>Polissage &amp; protection noble</li>
+                    </ul>
+                    <div class="fc-footer"><span class="fc-time"><i class="fas fa-clock"></i> ~2 heures</span><span class="fc-more">Détails <i class="fas fa-arrow-right"></i></span></div>
+                </div>
+            </div>
+        </div>
+
+        <p class="fc-compare-label reveal" style="--d:.25s">Comparer les formules en détail</p>
+        <div class="fc-compare reveal" style="--d:.32s">
+            <div class="fcc-table">
+                <div class="fcct-head">
+                    <div class="fcct-feat">Prestation incluse</div>
+                    <div class="fcct-col">Express</div>
+                    <div class="fcct-col">Confort</div>
+                    <div class="fcct-col featured-col">Premium <i class="fas fa-crown"></i></div>
+                    <div class="fcct-col">Prestige</div>
+                </div>
+                <div class="fcct-row"><div class="fcct-feat">Aspiration complète</div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Dépoussiérage des surfaces</div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Vitres intérieures sans traces</div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Nettoyage des sièges</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Désodorisation</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Nettoyage intensif en profondeur</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Protection des surfaces</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Parfum haut de gamme</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col featured-col"><i class="fas fa-check"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Produits de luxe sur-mesure</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col featured-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-row"><div class="fcct-feat">Polissage &amp; protection noble</div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col featured-col"><i class="fas fa-xmark fcct-no"></i></div><div class="fcct-col"><i class="fas fa-check"></i></div></div>
+                <div class="fcct-footer">
+                    <div class="fcct-feat"></div>
+                    <div class="fcct-col"><a href="#contact" class="fcct-btn" onclick="selectFormule('express')">25 €</a></div>
+                    <div class="fcct-col"><a href="#contact" class="fcct-btn" onclick="selectFormule('confort')">50 €</a></div>
+                    <div class="fcct-col featured-col"><a href="#contact" class="fcct-btn fcct-featured" onclick="selectFormule('premium')">75 €</a></div>
+                    <div class="fcct-col"><a href="#contact" class="fcct-btn" onclick="selectFormule('prestige')">100 €</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODALS -->
+<div id="modalExpress" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-express">
+    <div class="modal-bg" onclick="closeModal('express')"></div>
+    <div class="modal-box">
+        <button class="modal-x" onclick="closeModal('express')" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+        <div class="modal-head"><div class="mh-icon express"><i class="fas fa-bolt"></i></div><div><span class="mh-tag">Rapide</span><h2 id="title-express">Formule Express</h2></div><div class="mh-price">25€</div></div>
+        <p class="modal-tagline"><i class="fas fa-bolt"></i> Service éclair — résultat impeccable en moins de 30 minutes</p>
+        <div class="modal-feats">
+            <div class="mf"><div class="mf-ico express"><i class="fas fa-wind"></i></div><div><h4>Aspiration complète</h4><p>Sièges, moquettes, coffre — élimination totale des poussières et résidus</p></div></div>
+            <div class="mf"><div class="mf-ico express"><i class="fas fa-spray-can"></i></div><div><h4>Dépoussiérage</h4><p>Tableau de bord, console centrale, aérateurs et toutes surfaces planes</p></div></div>
+            <div class="mf"><div class="mf-ico express"><i class="fas fa-eye"></i></div><div><h4>Vitres intérieures</h4><p>Nettoyage sans traces pour une visibilité parfaite</p></div></div>
+        </div>
+        <div class="modal-meta"><span><i class="fas fa-clock"></i> 30 min max</span><span><i class="fas fa-check-circle"></i> Satisfaction garantie</span></div>
+        <p class="modal-reco">Idéal pour un entretien régulier entre deux nettoyages complets</p>
+        <a href="#contact" class="btn-primary btn-full magnetic" onclick="closeModal('express'); selectFormule('express')"><i class="fas fa-calendar-check"></i> Prendre rendez-vous</a>
+    </div>
+</div>
+<div id="modalConfort" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-confort">
+    <div class="modal-bg" onclick="closeModal('confort')"></div>
+    <div class="modal-box">
+        <button class="modal-x" onclick="closeModal('confort')" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+        <div class="modal-head"><div class="mh-icon confort"><i class="fas fa-couch"></i></div><div><span class="mh-tag">Équilibré</span><h2 id="title-confort">Formule Confort</h2></div><div class="mh-price">50€</div></div>
+        <p class="modal-tagline"><i class="fas fa-couch"></i> L'équilibre parfait entre rapidité et qualité pour un intérieur impeccable</p>
+        <div class="modal-feats">
+            <div class="mf"><div class="mf-ico confort"><i class="fas fa-wind"></i></div><div><h4>Tout Express inclus</h4><p>Aspiration complète, dépoussiérage, vitres intérieures</p></div></div>
+            <div class="mf"><div class="mf-ico confort"><i class="fas fa-chair"></i></div><div><h4>Nettoyage des sièges</h4><p>Traitement adapté cuir ou tissu, élimination des taches superficielles</p></div></div>
+            <div class="mf"><div class="mf-ico confort"><i class="fas fa-fan"></i></div><div><h4>Désodorisation</h4><p>Élimination des mauvaises odeurs pour un habitacle frais et agréable</p></div></div>
+        </div>
+        <div class="modal-meta"><span><i class="fas fa-clock"></i> ~1 heure</span><span><i class="fas fa-check-circle"></i> Satisfaction garantie</span></div>
+        <p class="modal-reco">Parfait pour redonner un coup de neuf à votre intérieur sans contrainte</p>
+        <a href="#contact" class="btn-primary btn-full magnetic" onclick="closeModal('confort'); selectFormule('confort')"><i class="fas fa-calendar-check"></i> Prendre rendez-vous</a>
+    </div>
+</div>
+<div id="modalPremium" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-premium">
+    <div class="modal-bg" onclick="closeModal('premium')"></div>
+    <div class="modal-box">
+        <button class="modal-x" onclick="closeModal('premium')" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+        <div class="modal-head"><div class="mh-icon premium"><i class="fas fa-crown"></i></div><div><span class="mh-tag">Exclusif</span><h2 id="title-premium">Formule Premium</h2></div><div class="mh-price">75€</div></div>
+        <p class="modal-tagline"><i class="fas fa-crown"></i> Un traitement d'exception pour ceux qui n'acceptent que le meilleur</p>
+        <div class="modal-feats">
+            <div class="mf"><div class="mf-ico premium"><i class="fas fa-couch"></i></div><div><h4>Tout Confort inclus</h4><p>Aspiration, dépoussiérage, vitres, sièges, désodorisation</p></div></div>
+            <div class="mf"><div class="mf-ico premium"><i class="fas fa-broom"></i></div><div><h4>Nettoyage intensif</h4><p>Élimination en profondeur des saletés incrustées, moquettes shampouinées</p></div></div>
+            <div class="mf"><div class="mf-ico premium"><i class="fas fa-shield-halved"></i></div><div><h4>Protection des surfaces</h4><p>Application d'un revêtement protecteur sur le tableau de bord et les plastiques</p></div></div>
+            <div class="mf"><div class="mf-ico premium"><i class="fas fa-star"></i></div><div><h4>Parfum haut de gamme</h4><p>Diffusion d'un parfum d'ambiance premium longue durée</p></div></div>
+        </div>
+        <div class="modal-meta"><span><i class="fas fa-clock"></i> ~1h30</span><span><i class="fas fa-check-circle"></i> Satisfaction garantie</span></div>
+        <p class="modal-reco">Le choix idéal pour préparer votre véhicule à une occasion spéciale ou une revente</p>
+        <a href="#contact" class="btn-primary btn-full magnetic" onclick="closeModal('premium'); selectFormule('premium')"><i class="fas fa-calendar-check"></i> Prendre rendez-vous</a>
+    </div>
+</div>
+<div id="modalPrestige" class="modal" role="dialog" aria-modal="true" aria-labelledby="title-prestige">
+    <div class="modal-bg" onclick="closeModal('prestige')"></div>
+    <div class="modal-box">
+        <button class="modal-x" onclick="closeModal('prestige')" aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+        <div class="modal-head"><div class="mh-icon prestige"><i class="fas fa-gem"></i></div><div><span class="mh-tag">Luxe</span><h2 id="title-prestige">Formule Prestige</h2></div><div class="mh-price">100€</div></div>
+        <p class="modal-tagline"><i class="fas fa-gem"></i> L'excellence automobile — un soin digne des plus belles voitures</p>
+        <div class="modal-feats">
+            <div class="mf"><div class="mf-ico prestige"><i class="fas fa-crown"></i></div><div><h4>Tout Premium inclus</h4><p>Traitement complet de l'habitacle avec produits professionnels</p></div></div>
+            <div class="mf"><div class="mf-ico prestige"><i class="fas fa-hand-sparkles"></i></div><div><h4>Nettoyage sur-mesure</h4><p>Méthodes et produits adaptés à chaque matériau (alcantara, cuir pleine fleur, bois...)</p></div></div>
+            <div class="mf"><div class="mf-ico prestige"><i class="fas fa-leaf"></i></div><div><h4>Produits de luxe</h4><p>Utilisation exclusive de produits haut de gamme pour des finitions parfaites</p></div></div>
+            <div class="mf"><div class="mf-ico prestige"><i class="fas fa-award"></i></div><div><h4>Polissage &amp; protection</h4><p>Polissage des surfaces sensibles et protection longue durée des matières nobles</p></div></div>
+        </div>
+        <div class="modal-meta"><span><i class="fas fa-clock"></i> ~2h minimum</span><span><i class="fas fa-certificate"></i> Certificat Prestige inclus</span></div>
+        <p class="modal-reco">Le must pour les véhicules haut de gamme et les passionnés exigeants</p>
+        <a href="#contact" class="btn-primary btn-full magnetic" onclick="closeModal('prestige'); selectFormule('prestige')"><i class="fas fa-calendar-check"></i> Prendre rendez-vous</a>
+    </div>
+</div>
+
+<section id="galerie" class="section gallery-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Résultats concrets</span>
+            <h2>Avant / <span class="txt-accent">Après</span></h2>
+            <p>Nos transformations parlent d'elles-mêmes. Glissez le curseur pour voir la différence.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="ba-card reveal" style="--d:0s">
+                <div class="ba-slider" id="slider1">
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-handle" id="handle1"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
+                </div>
+                <div class="ba-info-bar">
+                    <div class="bai-text"><span class="bai-caption">Sièges cuir pleine fleur</span><span class="bai-meta"><i class="fas fa-triangle-exclamation"></i> Cuir craquelé &nbsp;→&nbsp; <i class="fas fa-sparkles"></i> Restauré &amp; conditionné</span></div>
+                    <span class="bai-tag" onclick="openModal('prestige')" tabindex="0" role="button">Prestige <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            <div class="ba-card reveal" style="--d:0.15s">
+                <div class="ba-slider" id="slider2">
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-handle" id="handle2"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
+                </div>
+                <div class="ba-info-bar">
+                    <div class="bai-text"><span class="bai-caption">Moquettes &amp; tapis de sol</span><span class="bai-meta"><i class="fas fa-triangle-exclamation"></i> Fibres saturées &nbsp;→&nbsp; <i class="fas fa-sparkles"></i> Ravivées, désodorisées</span></div>
+                    <span class="bai-tag" onclick="openModal('premium')" tabindex="0" role="button">Premium <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            <div class="ba-card reveal" style="--d:0.3s">
+                <div class="ba-slider" id="slider3">
+                    <div class="ba-after ba-layer ba-photo" style="background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl after-lbl"><i class="fas fa-check"></i> Après</span></div>
+                    <div class="ba-before ba-layer ba-photo ba-photo--before" style="background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80');"><span class="ba-lbl before-lbl">Avant</span></div>
+                    <div class="ba-handle" id="handle3"><div class="ba-handle-line"></div><div class="ba-handle-circle"><i class="fas fa-left-right"></i></div></div>
+                </div>
+                <div class="ba-info-bar">
+                    <div class="bai-text"><span class="bai-caption">Tableau de bord &amp; plastiques</span><span class="bai-meta"><i class="fas fa-triangle-exclamation"></i> Poussière incrustée &nbsp;→&nbsp; <i class="fas fa-sparkles"></i> Protégés, brillants</span></div>
+                    <span class="bai-tag" onclick="openModal('confort')" tabindex="0" role="button">Confort <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+        <p class="gallery-note reveal"><i class="fas fa-info-circle"></i> Glissez le curseur pour voir la différence — nos techniques redonnent vie à tous types d'habitacles</p>
+    </div>
+</section>
+
+<section id="engagements" class="section engagements-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Notre philosophie</span>
+            <h2>Nos <span class="txt-accent">engagements</span></h2>
+            <p>Ce ne sont pas des promesses. Ce sont les principes sur lesquels chaque prestation est bâtie.</p>
+        </div>
+        <div class="eng-grid">
+            <div class="eng-card reveal" style="--d:0s">
+                <div class="eng-num">01</div>
+                <div class="eng-icon"><i class="fas fa-shield-halved"></i></div>
+                <h3>Résultat garanti</h3>
+                <p>Si le résultat ne vous satisfait pas pleinement, nous revenons sans frais supplémentaires jusqu'à ce que ce soit parfait. Aucune discussion, aucun compromis.</p>
+            </div>
+            <div class="eng-card reveal" style="--d:0.15s">
+                <div class="eng-num">02</div>
+                <div class="eng-icon"><i class="fas fa-house"></i></div>
+                <h3>Chez vous, à votre heure</h3>
+                <p>Votre temps est précieux. Nous nous déplaçons à l'adresse de votre choix — domicile, bureau, parking — sans frais de déplacement en région parisienne.</p>
+            </div>
+            <div class="eng-card reveal" style="--d:0.3s">
+                <div class="eng-num">03</div>
+                <div class="eng-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Paiement après résultat</h3>
+                <p>Vous payez une fois la prestation terminée et validée. Pas d'avance, pas de surprise. Vous jugez le résultat les yeux ouverts avant toute transaction.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="trust-strip">
+    <div class="container">
+        <div class="trust-grid">
+            <div class="trust-item reveal" style="--d:0s"><div class="trust-icon"><i class="fas fa-shield-halved"></i></div><div class="trust-body"><strong>Satisfaction garantie</strong><span>Ou intervention gratuite, sans condition</span></div></div>
+            <div class="trust-sep" aria-hidden="true"></div>
+            <div class="trust-item reveal" style="--d:0.1s"><div class="trust-icon"><i class="fas fa-house"></i></div><div class="trust-body"><strong>Service à domicile</strong><span>Chez vous, sans frais de déplacement</span></div></div>
+            <div class="trust-sep" aria-hidden="true"></div>
+            <div class="trust-item reveal" style="--d:0.2s"><div class="trust-icon"><i class="fas fa-flask"></i></div><div class="trust-body"><strong>Produits certifiés</strong><span>Professionnels, sûrs pour vos matériaux</span></div></div>
+            <div class="trust-sep" aria-hidden="true"></div>
+            <div class="trust-item reveal" style="--d:0.3s"><div class="trust-icon"><i class="fas fa-reply"></i></div><div class="trust-body"><strong>Réponse en 24h</strong><span>Confirmation de rendez-vous rapide</span></div></div>
+        </div>
+    </div>
+</div>
+
+<section id="apropos" class="section about-section">
+    <div class="container">
+        <div class="about-layout">
+            <div class="about-img-wrap reveal">
+                <div class="about-real-photo" style="background-image:url('https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=700&q=80');" role="img" aria-label="Voiture de luxe détaillée par ProClean Auto"></div>
+                <div class="about-reveal-bar" aria-hidden="true"></div>
+                <div class="about-img-badge"><i class="fas fa-award"></i> Qualité premium</div>
+            </div>
+            <div class="about-content">
+                <span class="eyebrow reveal">Notre histoire</span>
+                <h2 class="about-h2 reveal" style="--d:0.05s">La passion<br><span class="txt-accent">du détail</span></h2>
+                <p class="reveal" style="--d:0.15s">Fondée par un passionné d'automobile, ProClean Auto est née d'une conviction simple : votre voiture mérite le même soin qu'une pièce de haute couture.</p>
+                <p class="reveal" style="--d:0.25s">Chaque prestation est réalisée avec des produits professionnels soigneusement sélectionnés et des techniques maîtrisées pour respecter les matériaux les plus nobles — cuir, alcantara, bois, carbone.</p>
+                <div class="about-values reveal" style="--d:0.35s">
+                    <div class="av"><i class="fas fa-heart"></i><span>Passion</span></div>
+                    <div class="av"><i class="fas fa-gem"></i><span>Précision</span></div>
+                    <div class="av"><i class="fas fa-handshake"></i><span>Confiance</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="section faq-section">
+    <div class="container">
+        <div class="faq-layout">
+            <div class="faq-left reveal">
+                <span class="eyebrow">Vos questions</span>
+                <h2 class="faq-title">Tout ce que vous<br><span class="txt-accent">voulez savoir</span></h2>
+                <p>Vous avez une question ? La réponse est probablement ici. Sinon, appelez-nous directement.</p>
+                <a href="tel:0769387687" class="btn-outline faq-tel"><i class="fas fa-phone"></i> 07 69 38 76 87</a>
+            </div>
+            <div class="faq-right">
+                <div class="faq-item reveal" style="--d:0s"><button class="faq-q" aria-expanded="false"><span>Combien de temps dure une prestation ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>La durée varie selon la formule : de <strong>30 minutes</strong> pour l'Express à <strong>2 heures ou plus</strong> pour le Prestige. Le délai exact dépend aussi de l'état initial de votre véhicule.</p></div></div>
+                <div class="faq-item reveal" style="--d:0.06s"><button class="faq-q" aria-expanded="false"><span>Dois-je préparer mon véhicule avant votre venue ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>Non, aucune préparation n'est nécessaire. Nous nous chargeons de tout. Assurez-vous simplement que le véhicule soit accessible et déverrouillé.</p></div></div>
+                <div class="faq-item reveal" style="--d:0.12s"><button class="faq-q" aria-expanded="false"><span>Intervenez-vous sur tous types de véhicules ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>Oui — citadine, berline, SUV, utilitaire, et véhicules de luxe (Porsche, BMW, Mercedes, Audi, Tesla…). Nos produits et techniques s'adaptent à chaque matériau.</p></div></div>
+                <div class="faq-item reveal" style="--d:0.18s"><button class="faq-q" aria-expanded="false"><span>Quelles sont vos zones d'intervention ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>Nous couvrons l'ensemble de la <strong>Région parisienne</strong> — Paris intra-muros et petite/grande couronne. Contactez-nous pour les zones limitrophes.</p></div></div>
+                <div class="faq-item reveal" style="--d:0.24s"><button class="faq-q" aria-expanded="false"><span>Vos produits sont-ils sans danger pour mon intérieur ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>Absolument. Nous utilisons exclusivement des <strong>produits professionnels certifiés</strong>, formulés pour respecter cuir, alcantara, tissu et plastique. Sans solvant agressif, respectueux de l'environnement.</p></div></div>
+                <div class="faq-item reveal" style="--d:0.3s"><button class="faq-q" aria-expanded="false"><span>Quand et comment payer ?</span><i class="fas fa-plus faq-icon"></i></button><div class="faq-a" hidden><p>Vous payez <strong>uniquement après la prestation</strong>, une fois entièrement satisfait. Paiement par espèces, virement ou chèque. Aucun prépaiement requis.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="cta-strip reveal">
+    <div class="container cta-strip-inner">
+        <div><h3>Prêt pour un intérieur comme neuf ?</h3><p>Réservez en 2 minutes. Nous vous rappelons sous 24h.</p></div>
+        <a href="#contact" class="btn-cta-strip magnetic">Réserver ma prestation <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<section id="contact" class="section contact-section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Prise de rendez-vous</span>
+            <h2>Réserver une <span class="txt-accent">prestation</span></h2>
+            <p>Simple et rapide. Nous vous rappelons sous 24h pour confirmer votre créneau.</p>
+        </div>
+        <div class="contact-layout">
+            <div class="contact-info reveal">
+                <h3>Nous contacter<br><span class="txt-accent">directement</span></h3>
+                <div class="ci-items">
+                    <div class="ci"><div class="ci-icon"><i class="fas fa-phone"></i></div><div class="ci-body"><strong>Téléphone</strong><a href="tel:0769387687">07 69 38 76 87</a></div></div>
+                    <div class="ci"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div class="ci-body"><strong>Email</strong><a href="mailto:ProCleanAuto@gmail.com">ProCleanAuto@gmail.com</a></div></div>
+                    <div class="ci"><div class="ci-icon"><i class="fas fa-location-dot"></i></div><div class="ci-body"><strong>Zone d'intervention</strong><span>Déplacement à domicile — Région parisienne</span></div></div>
+                    <div class="ci"><div class="ci-icon"><i class="fas fa-clock"></i></div><div class="ci-body"><strong>Disponibilités</strong><span>Lundi–Samedi, 8h–19h</span></div></div>
+                </div>
+                <div class="ci-guarantee"><i class="fas fa-shield-halved"></i><span>Satisfaction garantie ou intervention gratuite</span></div>
+            </div>
+            <form class="booking-form reveal" id="bookingForm" novalidate>
+                <div class="steps-bar" id="stepsBar">
+                    <div class="step-dot active" data-step="1"><span>1</span></div>
+                    <div class="step-track"><div class="step-track-fill" id="stepTrackFill"></div></div>
+                    <div class="step-dot" data-step="2"><span>2</span></div>
+                </div>
+                <div class="form-step active" id="step1">
+                    <h4 class="step-label"><span>01</span> Choisissez votre formule</h4>
+                    <div class="fc-choices">
+                        <label class="fcc"><input type="radio" name="formule" value="express"><div class="fcc-inner"><i class="fas fa-bolt"></i><strong>Express</strong><span>25€ — ~30 min</span></div></label>
+                        <label class="fcc"><input type="radio" name="formule" value="confort"><div class="fcc-inner"><i class="fas fa-couch"></i><strong>Confort</strong><span>50€ — ~1h</span></div></label>
+                        <label class="fcc"><input type="radio" name="formule" value="premium"><div class="fcc-inner"><i class="fas fa-crown"></i><strong>Premium</strong><span>75€ — ~1h30</span></div></label>
+                        <label class="fcc"><input type="radio" name="formule" value="prestige"><div class="fcc-inner"><i class="fas fa-gem"></i><strong>Prestige</strong><span>100€ — ~2h</span></div></label>
+                    </div>
+                    <p class="form-error" id="error1" aria-live="polite" role="alert"></p>
+                    <button type="button" class="btn-primary btn-full magnetic" onclick="nextStep()">Continuer <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="form-step" id="step2">
+                    <h4 class="step-label"><span>02</span> Vos coordonnées</h4>
+                    <div class="form-row">
+                        <div class="fg"><label for="nom">Nom complet <span>*</span></label><input type="text" id="nom" name="nom" placeholder="Jean Dupont" required></div>
+                        <div class="fg"><label for="tel">Téléphone <span>*</span></label><input type="tel" id="tel" name="telephone" placeholder="06 12 34 56 78" required></div>
+                    </div>
+                    <div class="fg"><label for="mail">Email <span>*</span></label><input type="email" id="mail" name="email" placeholder="jean.dupont@email.com" required></div>
+                    <div class="fg"><label for="veh">Votre véhicule <span>*</span></label><input type="text" id="veh" name="vehicule" placeholder="Ex : Peugeot 308, BMW X5, Tesla Model 3..." required></div>
+                    <div class="fg"><label for="msg">Message <span class="opt">(facultatif)</span></label><textarea id="msg" name="message" placeholder="Précisions sur votre véhicule, disponibilités préférées..." rows="3"></textarea></div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-ghost-sm" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Retour</button>
+                        <button type="submit" class="btn-primary magnetic">Envoyer ma demande <i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <div class="form-step" id="stepConfirm" tabindex="-1" aria-live="polite">
+                    <div class="confirm-wrap">
+                        <div class="confirm-icon"><i class="fas fa-circle-check"></i></div>
+                        <h3>Demande envoyée !</h3>
+                        <p>Merci pour votre demande. Nous vous contacterons dans les 24 heures pour confirmer votre rendez-vous.</p>
+                        <p>En attendant : <a href="tel:0769387687">07 69 38 76 87</a></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="site-closing">
+    <div class="closing-inner">
+        <div class="closing-tag reveal"><span class="eyebrow">Prêt à vivre l'expérience ?</span></div>
+        <h2 class="closing-h2 reveal" style="--d:.12s">Votre intérieur<br><span class="txt-accent">mérite le meilleur.</span></h2>
+        <p class="reveal" style="--d:.22s">Un appel suffit. Nous venons chez vous, nous transformons votre habitacle — vous repartez conquis. Garantie satisfaction ou on revient gratuitement.</p>
+        <div class="closing-actions reveal" style="--d:.32s">
+            <a href="#contact" class="btn-primary magnetic"><span>Réserver maintenant</span><i class="fas fa-arrow-right"></i></a>
+            <a href="tel:0769387687" class="closing-tel"><i class="fas fa-phone"></i><span>07 69 38 76 87</span></a>
+        </div>
+    </div>
+    <div class="closing-watermark" aria-hidden="true">PRO</div>
+</div>
+
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <img src="./images/logo_3.png" alt="ProClean Auto" class="footer-logo" loading="lazy">
+            <p>Spécialiste du nettoyage intérieur automobile premium. Service à domicile, satisfaction garantie.</p>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-col"><h4>Navigation</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#pourquoi">Pourquoi nous</a></li><li><a href="#formules">Nos formules</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Formules</h4><ul><li><a href="#formules" onclick="openModal('express')">Express — 25€</a></li><li><a href="#formules" onclick="openModal('confort')">Confort — 50€</a></li><li><a href="#formules" onclick="openModal('premium')">Premium — 75€</a></li><li><a href="#formules" onclick="openModal('prestige')">Prestige — 100€</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><p><i class="fas fa-phone"></i> <a href="tel:0769387687">07 69 38 76 87</a></p><p><i class="fas fa-envelope"></i> <a href="mailto:ProCleanAuto@gmail.com">ProCleanAuto@gmail.com</a></p><p><i class="fas fa-clock"></i> Lun–Sam, 8h–19h</p><p><i class="fas fa-location-dot"></i> Région parisienne</p></div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 ProClean Auto. Tous droits réservés.</p>
+        <div><a href="#">Mentions légales</a><a href="#">Politique de confidentialité</a></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
